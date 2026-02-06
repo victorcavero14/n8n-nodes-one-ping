@@ -1,0 +1,52 @@
+{
+  "name": "n8n-nodes-one-ping",
+  "version": "0.1.0",
+  "description": "n8n community node for One-Ping — send notifications to Telegram, Email, Slack, Discord, WhatsApp and SMS with a single API call",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "notifications",
+    "one-ping",
+    "telegram",
+    "email",
+    "slack",
+    "discord",
+    "whatsapp",
+    "sms"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "One-Ping",
+    "url": "https://one-ping.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/one-ping/n8n-nodes-one-ping.git"
+  },
+  "main": "dist/nodes/OnePing/OnePing.node.js",
+  "scripts": {
+    "build": "tsc && cp nodes/OnePing/onePing.svg dist/nodes/OnePing/",
+    "dev": "tsc --watch",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/OnePingApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/OnePing/OnePing.node.js"
+    ]
+  },
+  "devDependencies": {
+    "n8n-workflow": "^1.0.0",
+    "typescript": "~5.3.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": ">=1.0.0"
+  }
+}
